@@ -4,6 +4,7 @@ import { Noto_Sans } from 'next/font/google'
 import { Layout } from '@/components/layout/Layout'
 
 import './globals.scss'
+import { Providers } from '@/providers/Providers'
 
 const notoSans = Noto_Sans({ subsets: ['latin'] })
 
@@ -20,7 +21,9 @@ export default function RootLayout({
 	return (
 		<html lang='en'>
 			<body className={notoSans.className}>
+			<Providers>
 				<Layout>{children}</Layout>
+			</Providers>
 			</body>
 		</html>
 	)
